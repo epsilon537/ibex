@@ -145,7 +145,7 @@ module ibex_single_prefetch_buffer (
       WAIT_FOR_VALID_BR_PENDING: begin
         addr_o = br_pending_addr_reg;
         if (instr_rvalid_i) begin
-          instr_addr_next = br_pending_addr_reg;
+          instr_addr_next = branch_i ? addr_i : br_pending_addr_reg;
           state_next = WAIT_FOR_GRANT;
         end
       end
