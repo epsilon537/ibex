@@ -1093,6 +1093,7 @@ module ibex_core
       .irq_timer_i      (irq_timer_i),
       .irq_external_i   (irq_external_i),
       .irq_fast_i       (irq_fast_i),
+      .irq_mode_i       (irq_mode_o),
       .nmi_mode_i       (nmi_mode),
       .irq_pending_o    (irq_pending_o),
       .irqs_o           (irqs),

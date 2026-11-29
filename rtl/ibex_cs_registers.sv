@@ -58,6 +58,7 @@ module ibex_cs_registers #(
     input  logic                   irq_timer_i,
     input  logic                   irq_external_i,
     input  logic            [14:0] irq_fast_i,
+    input  logic                   irq_mode_i,
     input  logic                   nmi_mode_i,
     output logic                   irq_pending_o,      // interrupt request pending
     output ibex_pkg::irqs_t        irqs_o,             // interrupt requests qualified with mie
@@ -548,6 +549,11 @@ module ibex_cs_registers #(
       // Custom CSR for LFSR re-seeding (cannot be read)
       CSR_SECURESEED: begin
         csr_rdata_int = '0;
+      end
+
+      // Custom CSR indicating the CPU is executing in IRQ mode.
+      CSR_IRQMODE: begin
+        csr_rdata_int = irq_mode_i;
       end
 
       default: begin
